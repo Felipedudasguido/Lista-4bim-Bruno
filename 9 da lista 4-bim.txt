@@ -1,0 +1,38 @@
+data class TrainingDay(val day: String, val workout: String, var completed: Boolean = false)
+
+class FitPlanner {
+    private val weekPlan = listOf(
+        TrainingDay("Segunda", "Treino de Peito"),
+        TrainingDay("Terca", "Treino de Costas"),
+        TrainingDay("Quarta", "Treino de Pernas"),
+        TrainingDay("Quinta", "Treino de Braços"),
+        TrainingDay("Sexta", "Treino de Ombros"),
+        TrainingDay("Sabado", "Treino Leve"),
+        TrainingDay("Domingo", "Descanso")
+    )
+
+    fun markCompleted(day: String) {
+        val training = weekPlan.find { it.day.equals(day, ignoreCase = true) }
+        if (training != null) {
+            training.completed = true
+            println("Treino do dia $day marcado como concluido!")
+        } else {
+            println("Dia invalido.")
+        }
+    }
+
+    fun showSchedule() {
+        println("Agenda Semanal de Treinos:")
+        weekPlan.forEach {
+            println("${it.day}: ${it.workout} - ${if (it.completed) "Concluido" else "Pendente"}")
+        }
+    }
+}
+
+fun main() {
+    val planner = FitPlanner()
+    planner.showSchedule()
+    planner.markCompleted("Segunda")
+    planner.markCompleted("Quarta")
+    planner.showSchedule()
+}

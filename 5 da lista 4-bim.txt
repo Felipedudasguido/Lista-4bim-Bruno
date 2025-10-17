@@ -1,0 +1,55 @@
+class PodcastPlayer {
+    private var currentEpisode: String? = null
+    private var isPlaying = false
+    private var progress = 0 // em segundos
+    private val duration = 300 // duração fixa 5 min por episódio (simulado)
+
+    fun loadEpisode(episode: String) {
+        currentEpisode = episode
+        progress = 0
+        isPlaying = false
+        println("Episódio '$episode' carregado.")
+    }
+
+    fun play() {
+        if (currentEpisode == null) {
+            println("Nenhum episódio carregado.")
+            return
+        }
+        isPlaying = true
+        println("Reprodução iniciada: $currentEpisode")
+    }
+
+    fun pause() {
+        if (!isPlaying) {
+            println("Player já pausado.")
+            return
+        }
+        isPlaying = false
+        println("Reprodução pausada em $progress segundos.")
+    }
+
+    fun seek(seconds: Int) {
+        if (currentEpisode == null) {
+            println("Nenhum episódio carregado.")
+            return
+        }
+        progress = seconds.coerceIn(0, duration)
+        println("Progresso ajustado para $progress segundos.")
+    }
+
+    fun status() {
+        println("Episódio: $currentEpisode")
+        println("Tocando? $isPlaying")
+        println("Progresso: $progress / $duration segundos")
+    }
+}
+
+fun main() {
+    val player = PodcastPlayer()
+    player.loadEpisode("Episódio 1: Introdução")
+    player.play()
+    player.seek(120)
+    player.pause()
+    player.status()
+}

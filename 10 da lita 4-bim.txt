@@ -1,0 +1,43 @@
+data class ArtWork(val id: Int, val title: String, val artist: String)
+
+class ArtGallery {
+    private val artworks = listOf(
+        ArtWork(1, "Mona Lisa", "Leonardo da Vinci"),
+        ArtWork(2, "A Noite Estrelada", "Vincent van Gogh"),
+        ArtWork(3, "O Grito", "Edvard Munch")
+    )
+    private var selectedArtwork: ArtWork? = null
+
+    fun showGallery() {
+        println("Galeria de Obras:")
+        artworks.forEach {
+            println("${it.id}. ${it.title} - ${it.artist}")
+        }
+    }
+
+    fun selectArtwork(id: Int) {
+        val art = artworks.find { it.id == id }
+        if (art != null) {
+            selectedArtwork = art
+            println("Obra selecionada: ${art.title} de ${art.artist}")
+            showArtworkDetails()
+        } else {
+            println("Obra nao encontrada.")
+        }
+    }
+
+    private fun showArtworkDetails() {
+        selectedArtwork?.let {
+            println("Detalhes da obra:")
+            println("Titulo: ${it.title}")
+            println("Artista: ${it.artist}")
+            println("Transicao suave simulada... (na UI real teria animacao)")
+        }
+    }
+}
+
+fun main() {
+    val gallery = ArtGallery()
+    gallery.showGallery()
+    gallery.selectArtwork(2)
+}

@@ -1,0 +1,49 @@
+data class MoodEntry(val day: String, val moodLevel: Int)
+data class HabitEntry(val name: String, var done: Boolean = false)
+
+class MindTrack {
+    private val moods = mutableListOf<MoodEntry>()
+    private val habits = mutableListOf(
+        HabitEntry("Beber agua"),
+        HabitEntry("Exercicio"),
+        HabitEntry("Meditacao")
+    )
+
+    fun registerMood(day: String, level: Int) {
+        moods.add(MoodEntry(day, level))
+        println("Humor registrado: dia $day, nivel $level")
+    }
+
+    fun toggleHabit(index: Int) {
+        if (index in habits.indices) {
+            habits[index].done = !habits[index].done
+            println("Habito '${habits[index].name}' marcado como ${if (habits[index].done) "feito" else "nao feito"}.")
+        } else {
+            println("Indice de habito invalido.")
+        }
+    }
+
+    fun showHabits() {
+        println("Habitos diarios:")
+        habits.forEachIndexed { i, habit ->
+            println("${i+1}. ${habit.name} - ${if (habit.done) "Feito" else "Nao feito"}")
+        }
+    }
+
+    fun showMoods() {
+        println("Historico de humor:")
+        moods.forEach {
+            println("- Dia ${it.day}: nivel ${it.moodLevel}")
+        }
+    }
+}
+
+fun main() {
+    val mindTrack = MindTrack()
+
+    mindTrack.registerMood("2025-10-17", 4)
+    mindTrack.toggleHabit(0)
+    mindTrack.toggleHabit(2)
+    mindTrack.showHabits()
+    mindTrack.showMoods()
+}

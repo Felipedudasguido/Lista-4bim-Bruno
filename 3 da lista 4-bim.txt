@@ -1,0 +1,50 @@
+data class FoodItem(val id: Int, val name: String, val price: Double, val category: String)
+
+class FoodieApp {
+    private val menu = listOf(
+        FoodItem(1, "Pizza", 25.0, "Principal"),
+        FoodItem(2, "Salada", 15.0, "Entrada"),
+        FoodItem(3, "Sorvete", 12.0, "Sobremesa")
+    )
+    private val cart = mutableListOf<FoodItem>()
+
+    fun showMenu() {
+        println("Menu do Restaurante:")
+        menu.forEach {
+            println("${it.id}. ${it.name} - R$${it.price} (${it.category})")
+        }
+    }
+
+    fun addToCart(itemId: Int) {
+        val item = menu.find { it.id == itemId }
+        if (item != null) {
+            cart.add(item)
+            println("${item.name} adicionado ao carrinho!")
+        } else {
+            println("Item nao encontrado.")
+        }
+    }
+
+    fun showCart() {
+        if (cart.isEmpty()) {
+            println("Carrinho vazio.")
+            return
+        }
+        println("Itens no carrinho:")
+        cart.forEach {
+            println("- ${it.name} - R$${it.price}")
+        }
+        val total = cart.sumOf { it.price }
+        println("Total: R$ $total")
+    }
+}
+
+fun main() {
+    val app = FoodieApp()
+
+    app.showMenu()
+    println("Adicionando Pizza e Sorvete ao carrinho...")
+    app.addToCart(1)
+    app.addToCart(3)
+    app.showCart()
+}

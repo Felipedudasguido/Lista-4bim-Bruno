@@ -1,0 +1,40 @@
+data class Flashcard(val question: String, val answer: String, var isFlipped: Boolean = false)
+
+class LearnIt {
+    private val cards = mutableListOf<Flashcard>()
+
+    fun addCard(question: String, answer: String) {
+        cards.add(Flashcard(question, answer))
+        println("Flashcard adicionado: $question")
+    }
+
+    fun flipCard(index: Int) {
+        if (index in cards.indices) {
+            cards[index].isFlipped = !cards[index].isFlipped
+            val face = if (cards[index].isFlipped) "Resposta" else "Pergunta"
+            println("Flashcard ${index + 1} virou para: $face")
+        } else {
+            println("Indice invalido.")
+        }
+    }
+
+    fun showCard(index: Int) {
+        if (index in cards.indices) {
+            val card = cards[index]
+            val content = if (card.isFlipped) card.answer else card.question
+            println("Flashcard ${index + 1}: $content")
+        } else {
+            println("Indice invalido.")
+        }
+    }
+}
+
+fun main() {
+    val learnIt = LearnIt()
+    learnIt.addCard("Qual a capital do Brasil?", "Brasilia")
+    learnIt.addCard("2 + 2 = ?", "4")
+
+    learnIt.showCard(0)
+    learnIt.flipCard(0)
+    learnIt.showCard(0)
+}

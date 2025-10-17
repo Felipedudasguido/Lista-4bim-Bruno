@@ -1,0 +1,47 @@
+enum class Priority {
+    HIGH, MEDIUM, LOW
+}
+
+data class Task(
+    val id: Int,
+    val description: String,
+    val priority: Priority,
+    var isCompleted: Boolean = false
+)
+
+
+fun createTasks(): MutableList<Task> {
+    return mutableListOf(
+        Task(1, "Comprar leite", Priority.HIGH),
+        Task(2, "Estudar Kotlin", Priority.MEDIUM),
+        Task(3, "Lavar roupa", Priority.LOW),
+        Task(4, "Reuniao de trabalho", Priority.HIGH)
+    )
+}
+
+fun markAsCompleted(task: Task): Task {
+    task.isCompleted = true
+    println("Tarefa '${task.description}' marcada como concluida!")
+    return task
+}
+
+
+fun showTasks(tasks: List<Task>) {
+    tasks.forEach { task ->
+        println("${task.id}. ${task.description} - Prioridade: ${task.priority} - Concluida: ${task.isCompleted}")
+    }
+}
+
+
+fun main() {
+
+    val tasks = createTasks()
+  println("Tarefas Criadas:")
+    showTasks(tasks)
+    val taskToMark = tasks.find { it.id == 2 }
+    if (taskToMark != null) {
+        markAsCompleted(taskToMark)
+    }
+    println("\nTarefas apos conclusao:")
+    showTasks(tasks)
+}

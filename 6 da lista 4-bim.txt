@@ -1,0 +1,38 @@
+data class Transaction(val id: Int, val description: String, val amount: Double, val isIncome: Boolean)
+
+class FinTrack {
+    private val transactions = mutableListOf<Transaction>()
+    private var nextId = 1
+
+    fun addTransaction(description: String, amount: Double, isIncome: Boolean) {
+        transactions.add(Transaction(nextId++, description, amount, isIncome))
+        println("Transação adicionada: $description, valor R$ $amount, ${if (isIncome) "Receita" else "Despesa"}")
+    }
+
+    fun getBalance(): Double {
+        val income = transactions.filter { it.isIncome }.sumOf { it.amount }
+        val expenses = transactions.filter { !it.isIncome }.sumOf { it.amount }
+        return income - expenses
+    }
+
+    fun showDashboard() {
+        println("Dashboard Financeiro:")
+        println("Receitas:")
+        transactions.filter { it.isIncome }.forEach {
+            println("- ${it.description}: R$ ${it.amount}")
+        }
+        println("Despesas:")
+        transactions.filter { !it.isIncome }.forEach {
+            println("- ${it.description}: R$ ${it.amount}")
+        }
+        println("Saldo Atual: R$ ${getBalance()}")
+    }
+}
+
+fun main() {
+    val finTrack = FinTrack()
+    finTrack.addTransaction("Salário", 5000.0, true)
+    finTrack.addTransaction("Aluguel", 1500.0, false)
+    finTrack.addTransaction("Mercado", 600.0, false)
+    finTrack.showDashboard()
+}

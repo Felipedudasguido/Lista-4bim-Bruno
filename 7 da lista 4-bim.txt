@@ -1,0 +1,31 @@
+class HomeConnect {
+    private val devices = mutableMapOf(
+        "Luz Sala" to false,
+        "Porta Entrada" to false,
+        "Ar Condicionado" to false
+    )
+
+    fun toggleDevice(name: String) {
+        if (devices.containsKey(name)) {
+            devices[name] = !devices[name]!!
+            println("$name agora está ${if (devices[name] == true) "ligado" else "desligado"}.")
+        } else {
+            println("Dispositivo $name não encontrado.")
+        }
+    }
+
+    fun showStatus() {
+        println("Status dos dispositivos:")
+        devices.forEach { (name, status) ->
+            println("- $name: ${if (status) "Ligado" else "Desligado"}")
+        }
+    }
+}
+
+fun main() {
+    val homeConnect = HomeConnect()
+    homeConnect.showStatus()
+    homeConnect.toggleDevice("Luz Sala")
+    homeConnect.toggleDevice("Porta Entrada")
+    homeConnect.showStatus()
+}

@@ -1,0 +1,50 @@
+
+data class ChatMessage(
+    val id: Int,
+    val sender: String,
+    val message: String,
+    val isCurrentUser: Boolean
+)
+
+fun gerarRespostaAutomatica(entrada: String): String {
+    return when {
+        entrada.contains("oi", ignoreCase = true) -> "Ola! Como posso ajudar?"
+        entrada.contains("tempo", ignoreCase = true) -> "Hoje esta ensolarado"
+        entrada.contains("tchau", ignoreCase = true) -> "Ate logo!"
+        else -> "Desculpe, nao entendi: \"$entrada\""
+    }
+}
+
+fun main() {
+    val chatMessages = mutableListOf<ChatMessage>()
+    var nextId = 1
+    fun sendMessage(text: String) {
+        val userMessage = ChatMessage(
+            id = nextId++,
+            sender = "Voce",
+            message = text,
+            isCurrentUser = true
+        )
+        chatMessages.add(userMessage)
+        println("Voce: ${userMessage.message}")
+        val botReply = ChatMessage(
+            id = nextId++,
+            sender = "Bot",
+            message = gerarRespostaAutomatica(text),
+            isCurrentUser = false
+        )
+        chatMessages.add(botReply)
+        println("Bot: ${botReply.message}")
+    }
+
+    println("Inicio do Chat:")
+    sendMessage("Oi")
+    sendMessage("Qual o tempo hoje?")
+    sendMessage("Ok, tchau!")
+
+    println("\nHistorico de mensagens:")
+    chatMessages.forEach {
+        val nome = if (it.isCurrentUser) "Voce" else "Bot"
+        println("$nome: ${it.message}")
+    }
+}
